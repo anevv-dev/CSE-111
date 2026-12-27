@@ -1,0 +1,75 @@
+CSE 111 Proposal for a Student Chosen Program
+
+    (This is a proposal. All proposals are written with our best
+    knowledge at the beginning of a project. As we progress from the
+    beginning to the end of a project, we gain more knowledge, and we
+    change some of our proposed ideas. This is part of completing any
+    project and is fine.  However, we still must write a proposal so
+    that our teachers or supervisors know what we intend to do. Please
+    answer each of the following questions to the best of your
+    knowledge.)
+
+1. What is the title of your program?
+Multi-Currency Client Quote and Invoice Generator
+
+2. What real-world problem will your program address or help to solve?
+As a freelance brand designer working with international clients, I currently calculate project quotes manually and convert them to client local currencies (e.g., USD, EUR, GBP) by hand. This program will take project line items (hours worked and hourly rate), fetch live exchange rates via a REST API, calculate totals in the client's currency, and automatically export a clean, saved invoice text file—automating a task I regularly perform for my business.
+
+3. What will you learn from developing this program?
+How to organize a program into small, single-purpose, testable functions
+rather than one long script; how to call an external web API using the
+requests module and handle its data safely; and how to write and run
+automated tests with pytest to verify my code works correctly before I
+trust it.
+
+4. What Python modules will your program use?
+
+    (Some examples are: csv, datetime, functools, matplotlib, math,
+    pandas, pytest, random, requests, and tkinter.)
+
+    requests, pytest, json, datetime, standard library modules (os)
+
+5. List the names of functions you will need?
+
+    (Remember that the most reusable functions don't get user input and
+    don't print results but instead have parameters and return a result.
+    Functions that get user input and print results are important and do
+    useful work but are not easily reusable.)
+
+    (Remember also that it's hard to test functions that get user input
+    and print results. It's easy to test functions that don't get user
+    input and don't print results but instead have parameters and return
+    a result. Therefore, you should write most of your program functions
+    to have parameters and return a result.)
+
+    - fetch_exchange_rates(base_currency):
+  Calls an external REST API via the requests module to get live exchange rates and returns them as a dictionary.
+
+- convert_currency(amount, exchange_rate):
+  Takes an amount and rate, calculates the converted value, and returns the rounded result.
+
+- calculate_invoice_totals(line_items, tax_rate_percent=0.0, discount_percent=0.0):
+  Takes a list of line-item dictionaries (hours, rate), calculates subtotals, tax, discounts, and returns a summary dictionary of calculated totals.
+
+- format_currency(amount, currency_code):
+  Takes an amount and currency code (e.g., "USD", "GBP", "NGN") and returns a clean formatted string with proper currency symbols.
+
+- generate_invoice_text(client_name, line_items, totals, currency_code, exchange_rate):
+  Formats the client info, breakdown of work, conversion details, and final amounts into a structured multi-line text string.
+
+- save_invoice_to_file(filename, invoice_content):
+  Writes the generated text string to a file on disk.
+
+- main():
+  Coordinates terminal inputs, calls the API function, triggers calculation and formatting routines, and saves the final invoice file.
+
+6. List the names of the test functions you will write.
+
+- test_convert_currency():
+  Verifies that convert_currency correctly calculates amounts across various rates, handling normal values, zero values, and decimal rounding.
+
+- test_calculate_invoice_totals():
+  Verifies that calculate_invoice_totals correctly computes subtotals, applies tax percentages, and subtracts discount amounts accurately.
+
+- test_format_currency():
+  Verifies that format_currency returns the correct string formatting and symbols for given currency codes (e.g., USD, EUR, GBP, NGN).
