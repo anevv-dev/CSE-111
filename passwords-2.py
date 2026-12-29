@@ -73,34 +73,32 @@ def main():
     user_password = ""
     while user_password.lower() != "q":
         user_password = input("Please enter your password (or 'q' to quit): ")
-       
 
-        if user_password.lower() !="q":
+        if user_password.lower() != "q":
 
             strength = password_strength(user_password)
             score = word_complexity(user_password)
-            
+
             if strength == 0:
                 message = "Password is a commonly used password and is not secure."
-            
+
             elif strength == 1:
                 message = "Password is too short."
 
             elif strength == 5:
                 if len(user_password) >= 20:
-                    message = "Password is super secure and extra long!."
+                    message = "Password is super secure and extra long!"
+                else:
+                    message = "Password has excellent length and character variety."
 
             else:
-                message = "Password has excellent length and character variety."
+                message = "Password is okay, but could be improved."
 
-        else:
-            message = "Password is okay, but could be improved."
-            
-        print(f"Password Complexity Score: {score}")
-        print(f"Password Strength: {strength}")
-        print(f"Additional Message: {message}")
-        print(f"You entered: {user_password}\n")
-        
+            print(f"Password Complexity Score: {score}")
+            print(f"Password Strength: {strength}")
+            print(f"Additional Message: {message}")
+            print(f"You entered: {user_password}\n")
+
     print("Goodbye!")
 
     
